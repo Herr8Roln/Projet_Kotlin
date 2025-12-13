@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace = "com.eya.smartshop"
+    namespace = "com.aziz.smartshop"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.eya.smartshop"
+        applicationId = "com.aziz.smartshop"
         minSdk = 24
         targetSdk = 36
         versionCode = 1
@@ -58,7 +58,18 @@ dependencies {
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
-    implementation(platform("com.google.firebase:firebase-bom:34.6.0"))
     implementation("com.google.firebase:firebase-analytics")
+    implementation("androidx.navigation:navigation-compose:2.7.7")
+    implementation(platform("com.google.firebase:firebase-bom:33.2.0"))
     implementation("com.google.firebase:firebase-auth")
+
+    // Firebase Auth
+    implementation("com.google.firebase:firebase-auth-ktx")
+    // Firebase Firestore
+    implementation("com.google.firebase:firebase-firestore-ktx")
+
+    // Kotlin Coroutines for Firebase
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.7.3")
+
+
 }

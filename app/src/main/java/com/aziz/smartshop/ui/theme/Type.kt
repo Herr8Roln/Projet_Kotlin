@@ -1,4 +1,4 @@
-package com.eya.smartshop.ui.theme
+package com.aziz.smartshop.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle

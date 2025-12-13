@@ -1,4 +1,4 @@
-package com.eya.smartshop.auth
+package com.aziz.smartshop.auth
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -28,7 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun LoginScreen(modifier: Modifier = Modifier) {
+fun LoginScreen(modifier: Modifier = Modifier, onLoginSuccess: () -> Unit) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var isPasswordVisible by remember { mutableStateOf(false) }
@@ -39,13 +39,13 @@ fun LoginScreen(modifier: Modifier = Modifier) {
     val auth = remember { FirebaseAuth.getInstance() }
 
     // Define some custom colors for a "Smart" look
-    val primaryColor = Color(0xFF6C63FF) // A modern purple-blue
-    val secondaryColor = Color(0xFFF3F3F3)
+    val primaryColor = Color(0xFFFF9800) // A modern orange
+    val secondaryColor = Color(0xFFFFB74D)
     val gradientBrush = Brush.verticalGradient(
         colors = listOf(
-            Color(0xFF6C63FF),
-            Color(0xFF8B85FF),
-            Color(0xFFF5F5F5)
+            Color(0xFFFF9800),
+            Color(0xFFFFB74D),
+            Color(0xFFFFF3E0)
         )
     )
 
@@ -189,7 +189,7 @@ fun LoginScreen(modifier: Modifier = Modifier) {
                                 auth.signInWithEmailAndPassword(email, password)
                                     .addOnCompleteListener { task ->
                                         if (task.isSuccessful) {
-                                            successMessage = "Login successful!"
+                                            onLoginSuccess()
                                         } else {
                                             errorMessage = task.exception?.localizedMessage ?: "Login failed"
                                         }
@@ -248,6 +248,6 @@ fun LoginScreen(modifier: Modifier = Modifier) {
 @Composable
 fun LoginScreenPreview() {
     MaterialTheme {
-        LoginScreen()
+        LoginScreen(onLoginSuccess = {})
     }
 }

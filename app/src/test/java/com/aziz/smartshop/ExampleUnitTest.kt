@@ -1,4 +1,4 @@
-package com.eya.smartshop
+package com.aziz.smartshop
 
 import org.junit.Test
 
