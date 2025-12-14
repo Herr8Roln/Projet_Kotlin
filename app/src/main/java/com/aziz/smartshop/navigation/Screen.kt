@@ -1,7 +1,8 @@
 package com.aziz.smartshop.navigation
 
 
-sealed class Screen(val route: String) {
-    object Login : Screen("login")
-    object Home : Screen("home")
+sealed class Screen(val route: String, val title: String) {
+    object Login : Screen("login", "Login")
+    object Home : Screen("home", "Home")
+    object ProductCrud : Screen("product_crud", "Products")
 }
